@@ -1,5 +1,4 @@
 - key: scaleresfusion
-  arxiv_id: '2607.25275'
   short_title: ScaleResfusion
   title: "ScaleResfusion: Residual Rectified Flow based on Residual Vector Field"
   venue: arXiv
@@ -10,9 +9,10 @@
     - "Residual Rectified Flow incorporates the restoration residual into the transport path, allowing sampling to begin from a noisy low-quality image."
     - "The residual vector field, ε − x<sub>0</sub> + γR = v<sub>RF</sub> + γR, differs from the pretrained target by a compact offset. LoRA learns this correction independently of the noise schedule."
     - "Knowledge distillation reduces sampling to four steps on real-world super-resolution benchmarks. The method transfers across backbones from SD3 (2B parameters) to FLUX.2-klein (9B)."
-  image: /images/papers/thumbs/scaleresfusion.webp
-  image_alt: "Close-up of a restored butterfly against a green leaf"
-  figure: /pdfs/2607.25275v1.pdf#page=1
+  figure: /images/papers/ScaleResfusion.jpg
+  width: 927
+  height: 747
+  image_alt: "Nine views of a tiled roof compare the low-quality input, seven super-resolution methods and ScaleResfusion."
   scholar_id: "IJiK74oAAAAJ:W7OEmFMy1HYC"
   links:
     - label: Paper
@@ -27,7 +27,6 @@
       url: https://mailnankaieducn-my.sharepoint.com/:v:/g/personal/shizhenning_mail_nankai_edu_cn/IQBoy3T-p6qTSLhhpoZn3KyFAaJA3kvdiBXgoGy2aa1AcQ8?e=GmWi7q
 
 - key: livemoments
-  arxiv_id: '2604.12286'
   short_title: LiveMoments
   title: "LiveMoments: Reselected Key Photo Restoration in Live Photos via Reference-guided Diffusion"
   venue: ICLR
@@ -37,9 +36,10 @@
   contributions:
     - "LiveMoments formulates reselected key photo restoration as a reference-guided task. Two diffusion branches align the original key photo and the selected frame in latent space and image space."
     - "Evaluations on real and synthetic Live Photos show gains in perceptual quality and fidelity, including comparisons with the built-in processing on vivo X200 Pro and iPhone 15 Pro."
-  image: /images/papers/thumbs/livemoments.webp
-  image_alt: "The striped façade and spire of a skyscraper restored from a Live Photo"
   figure: /images/papers/livemoments.jpg
+  width: 1221
+  height: 988
+  image_alt: "Three Live Photo examples compare a reselected frame, phone processing, LiveMoments and the aligned reference."
   scholar_id: "IJiK74oAAAAJ:Tyk-4Ss8FVUC"
   links:
     - label: Paper
@@ -54,7 +54,6 @@
       url: https://mailnankaieducn-my.sharepoint.com/:v:/g/personal/shizhenning_mail_nankai_edu_cn/IQD16YmkjPvDS5fMnwTwLSHcAVPUu3-EsXGt3FeTY30MpYM?e=5c9jsl
 
 - key: triflowsr
-  arxiv_id: '2508.10779'
   short_title: TriFlowSR
   title: "Ultra-High-Definition Reference-Based Landmark Image Super-Resolution with Generative Diffusion Prior"
   venue: arXiv
@@ -65,9 +64,10 @@
     - "A three-branch diffusion model uses Patch-Ref Attention to match low-resolution features to high-resolution reference patches under real-world degradations."
     - "Explicit correspondence helps transfer texture and structural detail across views while reducing artifacts."
     - "Landmark-4K contains 185 high-quality images across 49 landmark categories, with an average resolution of 3,295 × 3,295 pixels."
-  image: /images/papers/thumbs/triflowsr.webp
-  image_alt: "Stone carvings above an archway in the TriFlowSR landmark reconstruction"
   figure: /images/papers/TriFlowSR.jpg
+  width: 2060
+  height: 1592
+  image_alt: "Six views of a stone façade compare the low-resolution input, StableSR, SUPIR, ReFIR, TriFlowSR and the high-resolution reference, with details enlarged under each panel."
   scholar_id: "IJiK74oAAAAJ:zYLM7Y9cAGgC"
   links:
     - label: Paper
@@ -78,7 +78,6 @@
       url: https://github.com/nkicsl/TriFlowSR
 
 - key: resfusion
-  arxiv_id: '2311.14900'
   short_title: Resfusion
   title: "Resfusion: Denoising Diffusion Probabilistic Models for Image Restoration Based on Prior Residual Noise"
   venue: NeurIPS
@@ -89,9 +88,10 @@
     - "Injecting the restoration residual into the forward diffusion process lets the reverse process reuse information already present in the input."
     - "The model predicts a weighted combination of residual and noise called resnoise. Its derived weights preserve the form of DDPM inference."
     - "Five sampling steps yield competitive results on ISTD, LOL and Raindrop without task-specific physics priors."
-  image: /images/papers/thumbs/resfusion.webp
-  image_alt: "An illuminated city crossing with bright shop signs in the low-light restoration example"
   figure: /images/papers/Resfusion.jpg
+  width: 2978
+  height: 1600
+  image_alt: "Four pairs show low-light enhancement and raindrop removal. Two sequences below trace restoration from noisy input through five sampling steps."
   scholar_id: "IJiK74oAAAAJ:9yKSN-GCB0IC"
   links:
     - label: Paper

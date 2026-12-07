@@ -28,7 +28,6 @@ redirect_from:
 </section>
 
 {% assign scholar = site.data.citations %}
-{% assign openalex = site.data.openalex %}
 {% assign stats_root = "https://raw.githubusercontent.com/" | append: site.repository | append: "/google-scholar-stats/" %}
 <section class="publications shell section" id="-publications" aria-labelledby="pub-heading">
   <div class="section-head">
@@ -45,8 +44,8 @@ redirect_from:
     {% assign scholar_paper = scholar.publications[paper.scholar_id] %}
     <article class="paper" id="{{ paper.key }}" aria-labelledby="title-{{ paper.key }}">
       <a class="paper-image" href="{{ paper.figure | relative_url }}" aria-label="View full comparison figure for {{ paper.short_title | escape }}">
-        <img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | escape }}" width="520" height="320" loading="lazy">
-        <span class="expand-figure" aria-hidden="true">⤢</span>
+        <img src="{{ paper.figure | relative_url }}" alt="{{ paper.image_alt | escape }}" width="{{ paper.width }}" height="{{ paper.height }}" loading="lazy">
+        <span class="figure-action" aria-hidden="true">View full-size figure ↗</span>
       </a>
       <div class="paper-copy">
         <div class="paper-meta"><span>{{ paper.venue }}</span><span>{{ paper.year }}</span></div>
@@ -62,13 +61,6 @@ redirect_from:
     </article>
     {% endfor %}
   </div>
-  <details class="other-index" id="openalex-stats" data-url="{{ stats_root }}openalex.json" data-updated="{{ openalex.updated }}">
-    <summary>View citations in OpenAlex</summary>
-    <p><strong data-total>{{ openalex.total }}</strong> citations across <span data-paper-count>{{ openalex.publications.size }}</span> selected papers · <time datetime="{{ openalex.updated }}">{{ openalex.updated | date: "%d %b %Y" }}</time></p>
-    <ul>{% for paper in site.data.publications %}{% assign work = openalex.publications[paper.key] %}
-      <li><a data-paper-key="{{ paper.key }}" data-arxiv-id="{{ paper.arxiv_id }}"{% if work %} href="https://openalex.org/{{ work.work_id }}"{% else %} hidden{% endif %}>{{ paper.short_title | escape }} · <span>{{ work.cited_by_count }}</span></a></li>
-    {% endfor %}</ul>
-  </details>
 </section>
 
 <section class="news-section" id="-news" aria-labelledby="news-heading">

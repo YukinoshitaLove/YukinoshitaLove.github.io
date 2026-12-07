@@ -28,7 +28,7 @@ if (header && sectionLinks.length) {
   window.addEventListener("resize", scheduleSectionUpdate);
 }
 
-// Each source can replace only its own dated, server-rendered snapshot.
+// Keep the dated, server-rendered Scholar snapshot until a complete, newer one arrives.
 const isCount = value => Number.isSafeInteger(value) && value >= 0;
 
 function applyScholar(stats, panel) {
@@ -45,33 +45,14 @@ function applyScholar(stats, panel) {
   return true;
 }
 
-function applyOpenAlex(stats, panel) {
-  if (stats.source !== "OpenAlex" || !isCount(stats.total) || !stats.publications) return false;
-  const links = [...document.querySelectorAll("[data-paper-key]")];
-  const works = links.map(link => stats.publications[link.dataset.paperKey]);
-  if (Object.keys(stats.publications).length !== links.length ||
-      !works.every((work, i) => work && work.arxiv_id === links[i].dataset.arxivId &&
-        /^W[0-9]+$/.test(work.work_id) && isCount(work.cited_by_count)) ||
-      new Set(works.map(work => work.work_id)).size !== links.length ||
-      works.reduce((sum, work) => sum + work.cited_by_count, 0) !== stats.total) return false;
-  links.forEach((link, index) => {
-    link.href = "https://openalex.org/" + works[index].work_id;
-    link.querySelector("span").textContent = String(works[index].cited_by_count);
-    link.hidden = false;
-  });
-  panel.querySelector("[data-total]").textContent = String(stats.total);
-  panel.querySelector("[data-paper-count]").textContent = String(links.length);
-  return true;
-}
-
-async function refreshSnapshot(panel, apply) {
+async function refreshScholar(panel) {
   if (!panel) return;
   try {
     const response = await fetch(panel.dataset.url, { credentials: "omit" });
     if (!response.ok) return;
     const stats = await response.json();
     const stamp = Date.parse(stats.updated);
-    if (!Number.isFinite(stamp) || stamp <= Date.parse(panel.dataset.updated) || !apply(stats, panel)) return;
+    if (!Number.isFinite(stamp) || stamp <= Date.parse(panel.dataset.updated) || !applyScholar(stats, panel)) return;
     const date = new Date(stamp);
     const time = panel.querySelector("time");
     time.dateTime = date.toISOString();
@@ -84,5 +65,4 @@ async function refreshSnapshot(panel, apply) {
   }
 }
 
-refreshSnapshot(document.getElementById("scholar-stats"), applyScholar);
-refreshSnapshot(document.getElementById("openalex-stats"), applyOpenAlex);
+refreshScholar(document.getElementById("scholar-stats"));

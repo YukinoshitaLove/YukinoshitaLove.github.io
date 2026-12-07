@@ -10,9 +10,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 1.4;
   background: #344b30;
-  border-radius: 3px;
 }
 
 .restoration-frame:focus-within {
@@ -21,34 +19,28 @@
 }
 
 .restoration-photo {
-  position: absolute;
-  inset: 0;
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   margin: 0;
-  object-fit: cover;
-  object-position: 50% 62%;
-  border-radius: 0;
 }
 
-.restoration-input { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
-
-.restoration-label {
+.restoration-input {
   position: absolute;
-  top: 12px;
-  padding: 4px 8px;
-  border: 1px solid rgb(255 255 255 / 35%);
-  border-radius: 3px;
-  color: white;
-  background: rgb(18 27 23 / 82%);
-  font: 500 11px/1.45 ui-monospace, Consolas, monospace;
-  letter-spacing: .015em;
-  pointer-events: none;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
 }
 
-.restoration-label-input { left: 12px; }
-.restoration-label-output { right: 12px; }
+.restoration-labels {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: .35rem;
+  color: var(--muted);
+  font: 500 11px/1.45 ui-monospace, Consolas, monospace;
+}
+
+.restoration-label-output { margin-left: auto; }
 
 .restoration-divider {
   position: absolute;
