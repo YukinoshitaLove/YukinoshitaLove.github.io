@@ -3,6 +3,8 @@
 import argparse
 import json
 import re
+import subprocess
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError
@@ -24,9 +26,21 @@ def count(text):
     return int(value)
 
 
-def load_page(scholar_id):
+def load_page(scholar_id, chrome=None):
     params = {"user": scholar_id, "hl": "en"}
-    with urlopen("https://scholar.google.com/citations?" + urlencode(params), timeout=25) as response:
+    url = "https://scholar.google.com/citations?" + urlencode(params)
+    if chrome:
+        with tempfile.TemporaryDirectory() as profile:
+            result = subprocess.run(
+                [chrome, "--headless", f"--user-data-dir={profile}", "--dump-dom", url],
+                capture_output=True, timeout=60, check=True,
+            )
+        page = BeautifulSoup(result.stdout, "html.parser", from_encoding="utf-8")
+        if not page.select_one("#gsc_prf_in"):
+            title = page.title.get_text(" ", strip=True)[:100] if page.title else "(no title)"
+            raise ValueError(f"Chrome could not open the public profile. Page title: {title}")
+        return page
+    with urlopen(url, timeout=25) as response:
         html = response.read().decode(response.headers.get_content_charset() or "utf-8")
     return BeautifulSoup(html, "html.parser")
 
@@ -77,8 +91,8 @@ def read_publications(page, scholar_id, start):
     return publications
 
 
-def fetch_stats(scholar_id):
-    page = load_page(scholar_id)
+def fetch_stats(scholar_id, chrome=None):
+    page = load_page(scholar_id, chrome)
     stats = read_profile(page, scholar_id)
     more = page.select_one("#gsc_bpf_more")
     if more is None:
@@ -102,15 +116,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scholar-id", help="Defaults to the public profile ID in _data/citations.json")
     parser.add_argument("--output-dir", type=Path, default=Path("results"))
+    parser.add_argument("--chrome", help="Read the public profile with an installed Chrome browser")
     args = parser.parse_args()
     scholar_id = args.scholar_id or json.loads(FALLBACK.read_text(encoding="utf-8"))["scholar_id"]
     try:
-        stats = fetch_stats(scholar_id)
+        stats = fetch_stats(scholar_id, args.chrome)
     except HTTPError as error:
         with error:
             parser.exit(1, f"Google Scholar public profile {scholar_id} returned HTTP {error.code} ({error.reason}).\n")
     except ValueError as error:
         parser.exit(1, f"Google Scholar public profile {scholar_id}: {error}.\n")
+    except (subprocess.SubprocessError, OSError) as error:
+        parser.exit(1, f"Could not read Google Scholar: {error}.\n")
     write_snapshot(stats, args.output_dir)
 
 

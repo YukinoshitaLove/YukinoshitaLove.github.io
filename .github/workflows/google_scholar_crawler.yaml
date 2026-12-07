@@ -39,8 +39,9 @@ jobs:
             echo "Reading Google Scholar via SerpApi for $scholar_id"
             python google_scholar_crawler/serpapi_scholar.py --scholar-id "$scholar_id" --output-dir "$RUNNER_TEMP/scholar"
           else
-            echo "Reading the public Google Scholar profile for $scholar_id"
-            python google_scholar_crawler/main.py --scholar-id "$scholar_id" --output-dir "$RUNNER_TEMP/scholar"
+            chrome=$(command -v google-chrome)
+            echo "Opening the public Google Scholar profile for $scholar_id with Chrome"
+            python google_scholar_crawler/main.py --chrome "$chrome" --scholar-id "$scholar_id" --output-dir "$RUNNER_TEMP/scholar"
           fi
       - name: Publish Google Scholar data
         run: |
