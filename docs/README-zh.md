@@ -12,11 +12,11 @@
 
 **Google Scholar** 是主页主要展示的引用来源。作者总引用数和各篇论文的 Scholar 引用数来自同一份 Scholar 档案，页面标明采集日期。Jekyll 将内置快照写入 HTML。页面打开后，浏览器检查 `google-scholar-stats` 分支的 `gs_data.json`，有更新且通过验证的 Scholar 快照时载入。[Google Scholar 内置快照](../_data/citations.json)
 
-**Update Google Scholar citations** 每周一北京时间 16:37（08:37 UTC）在 GitHub 托管的服务器上运行。向 `main` 提交 Scholar 更新程序或配置的相关修改也会触发运行。需要立即刷新时，在 **Actions → Update Google Scholar citations → Run workflow** 中选择 `main`。任务默认直接读取公开 Scholar 档案，成功后发布 `gs_data.json` 与兼容徽章文件 `gs_data_shieldsio.json`。如果 Google 返回 HTTP 403 或采集结果未通过校验，本次运行会显示失败，已发布的引用数和采集日期都保留上次成功的值。[Scholar 工作流](../.github/workflows/google_scholar_crawler.yaml)
+**Update Google Scholar citations** 每周一北京时间 16:37（08:37 UTC）在 GitHub 托管的服务器上运行。向 `main` 提交 Scholar 更新程序或配置的相关修改也会触发运行。需要立即刷新时，在 **Actions → Update Google Scholar citations → Run workflow** 中选择 `main`。任务默认使用云端 Chrome 打开公开 Scholar 档案，成功后发布 `gs_data.json` 与兼容徽章文件 `gs_data_shieldsio.json`。如果 Google 返回 HTTP 403 或采集结果未通过校验，本次运行会显示失败，已发布的引用数和采集日期都保留上次成功的值。[Scholar 工作流](../.github/workflows/google_scholar_crawler.yaml)
 
 如需通过 SerpApi 更新 Scholar，将该账户的密钥保存为 Actions 仓库机密 `SERPAPI_KEY` 即可启用。配置此密钥即授权任务使用该账户的搜索额度，通过 `google_scholar_author` 查询同一位作者和同一批论文在 Google Scholar 中的引用数。未配置时，任务不向 SerpApi 发请求。[SerpApi 接口说明](https://serpapi.com/google-scholar-author-api) · [仓库 Actions 机密设置](https://github.com/YukinoshitaLove/YukinoshitaLove.github.io/settings/secrets/actions)
 
-**OpenAlex** 的逐篇引用数使用单独的来源标签。精选论文合计为各篇引用数之和。同一文献如果同时引用两篇精选论文，会分别计入这两篇的引用数。
+论文列表下方的 **View citations in OpenAlex** 展开栏单独列出由 OpenAlex 统计的各篇引用数。精选论文合计为各篇引用数之和。同一文献如果同时引用两篇精选论文，会分别计入这两篇的引用数。
 
 GitHub Actions 每周一北京时间 16:17 运行 **Update OpenAlex citations**。向 `main` 提交论文列表或更新程序等相关修改也会触发运行。需要立即刷新时，在 **Actions → Update OpenAlex citations → Run workflow** 中选择 `main`。任务运行在 GitHub 托管的服务器上，默认使用无需密钥的公开接口。如有 OpenAlex 密钥，可将其保存为 Actions 仓库机密 `OPENALEX_API_KEY`。[工作流配置](../.github/workflows/citations.yaml)
 

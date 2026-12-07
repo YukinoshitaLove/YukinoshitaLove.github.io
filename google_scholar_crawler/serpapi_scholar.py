@@ -95,19 +95,16 @@ def article_id(article, scholar_id):
     return paper_id
 
 
-def archived_counts(meta, scholar_id, start):
+def archived_counts(search_id, scholar_id, start, api_key):
     # An absent JSON value also occurs for uncited articles. Check its actual Scholar row.
-    search_id = meta.get("id", "")
-    archive = meta.get("raw_html_file", "")
-    if not re.fullmatch(r"[a-f0-9]+", search_id) or not re.fullmatch(
-        r"https://serpapi\.com/searches/[A-Za-z0-9_-]+/" + search_id + r"\.html", archive
-    ):
-        raise ValueError("Missing SerpApi HTML archive for ambiguous Scholar counts")
+    if not isinstance(search_id, str) or not re.fullmatch(r"[a-f0-9]{24}", search_id):
+        raise ValueError("Invalid SerpApi search ID for the Scholar HTML archive")
+    archive = f"https://serpapi.com/searches/{search_id}.html?" + urlencode({"api_key": api_key})
     html = BeautifulSoup(request(archive), "html.parser", from_encoding="utf-8")
     return read_publications(html, scholar_id, start)
 
 
-def read_batch(page, scholar_id, start):
+def read_batch(page, scholar_id, start, api_key):
     articles = page.get("articles")
     if not isinstance(articles, list) or not 0 < len(articles) <= PAGE_SIZE:
         raise ValueError("Empty or invalid Scholar article page")
@@ -122,7 +119,7 @@ def read_batch(page, scholar_id, start):
         amount = cited_by.get("value")
         if amount is None:
             if archived is None:
-                archived = archived_counts(page["search_metadata"], scholar_id, start)
+                archived = archived_counts(page["search_metadata"].get("id"), scholar_id, start, api_key)
             if paper_id not in archived:
                 raise ValueError("Article missing from its Scholar HTML archive")
             amount = archived[paper_id]["num_citations"]
@@ -149,7 +146,7 @@ def fetch_stats(scholar_id, api_key):
             stats = {"scholar_id": scholar_id, "name": name.strip(), **profile_metrics(page)}
             observed_at = observed
         observed_at = min(observed_at, observed)
-        batch = read_batch(page, scholar_id, start)
+        batch = read_batch(page, scholar_id, start, api_key)
         if publications.keys() & batch.keys():
             raise ValueError("SerpApi repeated a Scholar article across pages")
         publications.update(batch)

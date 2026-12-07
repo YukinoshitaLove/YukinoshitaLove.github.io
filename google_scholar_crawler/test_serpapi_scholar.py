@@ -10,14 +10,14 @@ import serpapi_scholar as api
 
 
 AUTHOR = "exampleAAAAJ"
-ARCHIVE = "https://serpapi.com/searches/b001/abc123.html"
+SEARCH_ID = "5b50d58a304bda2fca30bac9"
 
 
 def page(article, amount):
     return {
         "search_parameters": {"engine": api.ENGINE, "author_id": AUTHOR},
         "search_metadata": {"status": "Success", "processed_at": "2026-08-04 06:07:08 UTC",
-                            "id": "abc123", "raw_html_file": ARCHIVE},
+                            "id": SEARCH_ID},
         "author": {"name": "Example Author"},
         "articles": [{"citation_id": f"{AUTHOR}:{article}", "title": article, "cited_by": {"value": amount}}],
         "cited_by": {"table": [{k: {"all": v, "since_2021": v}} for k, v in
@@ -47,17 +47,20 @@ class SerpApiTest(unittest.TestCase):
 
     def test_missing_value_requires_matching_uncited_row(self):
         data = page("paper1", None)
+        data["search_metadata"]["raw_html_file"] = "https://example.org/ignored.html"
         html = f"""<span id="gsc_a_nn">Articles 1–1</span><table id="gsc_a_b"><tr class="gsc_a_tr">
               <td><a class="gsc_a_at" href="?citation_for_view={AUTHOR}:paper1">paper1</a></td>
               <td><a class="gsc_a_ac"></a></td></tr></table>""".encode()
         with patch.object(api, "request", side_effect=[json.dumps(data), html]) as reads:
             result = api.fetch_stats(AUTHOR, "test-key")
             self.assertEqual(result["publications"][f"{AUTHOR}:paper1"]["num_citations"], 0)
-            self.assertEqual(reads.call_args.args[0], ARCHIVE)
-        data["search_metadata"]["raw_html_file"] = "https://example.org/searches/b001/abc123.html"
-        with patch.object(api, "request", return_value=json.dumps(data)) as reads, self.assertRaises(ValueError):
-            api.fetch_stats(AUTHOR, "test-key")
-        self.assertEqual(reads.call_count, 1)
+            self.assertEqual(reads.call_args.args[0], f"https://serpapi.com/searches/{SEARCH_ID}.html?api_key=test-key")
+        for invalid_id in (None, "abc123", SEARCH_ID + "/../other", SEARCH_ID + "?other=1"):
+            data["search_metadata"]["id"] = invalid_id
+            with self.subTest(invalid_id=invalid_id), patch.object(api, "request", return_value=json.dumps(data)) as reads:
+                with self.assertRaisesRegex(ValueError, "Invalid SerpApi search ID"):
+                    api.fetch_stats(AUTHOR, "test-key")
+                self.assertEqual(reads.call_count, 1)
 
     def test_wrong_author_inconsistent_article_and_skipped_page(self):
         for change in (
@@ -73,6 +76,7 @@ class SerpApiTest(unittest.TestCase):
                 api.fetch_stats(AUTHOR, "test-key")
 
     def test_key_absence_and_redacted_errors(self):
+        self.assertIsNone(api.NoRedirect().redirect_request(None, None, 302, "", {}, "https://example.org/"))
         with patch.object(api, "request") as reads, self.assertRaises(ValueError):
             api.fetch_stats(AUTHOR, "")
         reads.assert_not_called()
@@ -81,6 +85,7 @@ class SerpApiTest(unittest.TestCase):
                                                              "failed with test-key", None, None)
             with self.assertRaisesRegex(ValueError, "^SerpApi returned HTTP 401$"):
                 api.fetch_stats(AUTHOR, "test-key")
+            opener.assert_called_once_with(api.NoRedirect)
 
 
 if __name__ == "__main__":
