@@ -1,0 +1,27 @@
+{
+  "source": "OpenAlex",
+  "updated": "2026-12-07T15:20:05Z",
+  "publications": {
+    "scaleresfusion": {
+      "arxiv_id": "2607.25275",
+      "work_id": "W7171701713",
+      "cited_by_count": 0
+    },
+    "livemoments": {
+      "arxiv_id": "2604.12286",
+      "work_id": "W7154500143",
+      "cited_by_count": 1
+    },
+    "triflowsr": {
+      "arxiv_id": "2508.10779",
+      "work_id": "W6929164497",
+      "cited_by_count": 5
+    },
+    "resfusion": {
+      "arxiv_id": "2311.14900",
+      "work_id": "W4415800774",
+      "cited_by_count": 73
+    }
+  },
+  "total": 79
+}
