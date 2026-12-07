@@ -1,14 +1,16 @@
-name: Get Citation Data
+name: Update Google Scholar citations
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 8 * * 1"
+    - cron: "37 8 * * 1"
   push:
     branches: [main]
     paths:
       - ".github/workflows/google_scholar_crawler.yaml"
-      - "google_scholar_crawler/**"
+      - "google_scholar_crawler/main.py"
+      - "google_scholar_crawler/serpapi_scholar.py"
+      - "google_scholar_crawler/requirements.txt"
       - "_data/citations.json"
 
 permissions:
@@ -27,13 +29,20 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Read the public Google Scholar profile
+      - name: Read the configured Google Scholar author
         env:
-          GOOGLE_SCHOLAR_ID: ${{ vars.GOOGLE_SCHOLAR_ID || secrets.GOOGLE_SCHOLAR_ID }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: |
           python -m pip install -r google_scholar_crawler/requirements.txt
-          python google_scholar_crawler/main.py --output-dir "$RUNNER_TEMP/scholar"
-      - name: Publish the validated snapshot
+          scholar_id=$(python -c 'import json; print(json.load(open("_data/citations.json", encoding="utf-8"))["scholar_id"])')
+          if [[ -n "$SERPAPI_KEY" ]]; then
+            echo "Reading Google Scholar via SerpApi for $scholar_id"
+            python google_scholar_crawler/serpapi_scholar.py --scholar-id "$scholar_id" --output-dir "$RUNNER_TEMP/scholar"
+          else
+            echo "Reading the public Google Scholar profile for $scholar_id"
+            python google_scholar_crawler/main.py --scholar-id "$scholar_id" --output-dir "$RUNNER_TEMP/scholar"
+          fi
+      - name: Publish Google Scholar data
         run: |
           branch=google-scholar-stats
           remote_head=$(git ls-remote --heads origin "refs/heads/$branch")
@@ -43,7 +52,7 @@ jobs:
           else
             git switch --orphan "$branch"
           fi
-          cp "$RUNNER_TEMP/scholar/"*.json .
+          cp "$RUNNER_TEMP/scholar/gs_data.json" "$RUNNER_TEMP/scholar/gs_data_shieldsio.json" .
           git add -- gs_data.json gs_data_shieldsio.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'

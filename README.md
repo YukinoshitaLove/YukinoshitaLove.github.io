@@ -5,23 +5,22 @@ Research homepage for diffusion models, rectified flow and real-world image rest
 ## Edit the homepage
 
 - Edit the introduction, news, technology transfer and experience in [index.html](index.html). Author links, email and site metadata are in [_config.yml](_config.yml).
-- Add or reorder selected papers in [_data/publications.yml](_data/publications.yml). Copy an existing entry and give it a unique `key`. The first item under `links` is the title link. Supply a thumbnail, its alt text and the full figure. For citation counts, copy the full `citation_for_view` value from the paper’s Google Scholar URL into `scholar_id`.
+- Add or reorder selected papers in [_data/publications.yml](_data/publications.yml). Copy an existing entry and give it a unique `key`. The first item under `links` is the title link. Supply a thumbnail, its alt text and the full figure. Set `arxiv_id` to the paper’s arXiv identifier, such as `2607.25275`, so the cloud job can match its OpenAlex record. For the Scholar count, copy the full `citation_for_view` value from the publication’s Google Scholar link into `scholar_id`.
 - The homepage comparison uses a matched input and restored image in [images/viewer](images/viewer). Its caption and figure source are in [_includes/restoration-viewer.html](_includes/restoration-viewer.html).
 
-## Refresh citation counts
+## Citation data
 
-Jekyll renders the author total, per-paper counts and observation date from [_data/citations.json](_data/citations.json). The browser checks `gs_data.json` on the `google-scholar-stats` branch for a newer, complete snapshot from the same profile. The bundled figures remain visible if the request fails.
+**Google Scholar** is the primary citation display. The author total and each paper’s count are taken from the same Scholar profile. The date shown alongside them identifies the observation. Jekyll renders the bundled snapshot, then the browser checks `gs_data.json` on the `google-scholar-stats` branch for a newer validated snapshot. [Bundled Scholar snapshot](_data/citations.json)
 
-**Get Citation Data** refreshes the statistics branch on Mondays at 08:17 UTC. Changes to the crawler, workflow or bundled snapshot on `main` also trigger it. For an immediate update, use **Actions → Get Citation Data → Run workflow**. A failed fetch or validation leaves the previous published snapshot in place. [Workflow](.github/workflows/google_scholar_crawler.yaml)
+**Update Google Scholar citations** runs on GitHub-hosted infrastructure on Mondays at 08:37 UTC and on changes to the Scholar updater or its configuration on `main`. To run it immediately, choose **Actions → Update Google Scholar citations → Run workflow** on `main`. By default the job reads the public Scholar profile directly. A successful run publishes `gs_data.json` and the compatible badge file `gs_data_shieldsio.json`. If Google blocks the request with HTTP 403 or the data cannot be validated, the run fails and the last published counts and observation date stay in place. [Scholar workflow](.github/workflows/google_scholar_crawler.yaml)
 
-To refresh the bundled snapshot, run these commands from the repository root using Python 3.12.
+Adding the repository Actions secret `SERPAPI_KEY` selects SerpApi’s `google_scholar_author` service for Scholar updates. This authorizes the workflow to query the same Scholar author and publications using that SerpApi account’s search quota. Without the secret, the workflow makes no SerpApi requests. [SerpApi author API](https://serpapi.com/google-scholar-author-api) · [Repository Actions secrets](https://github.com/YukinoshitaLove/YukinoshitaLove.github.io/settings/secrets/actions)
 
-```sh
-python -m pip install -r google_scholar_crawler/requirements.txt
-python google_scholar_crawler/main.py --output-dir google_scholar_crawler/results
-```
+**OpenAlex** supplies a separately labelled count on each selected paper. The total shown for the selection adds the individual papers’ counts. A work that cites two selected papers contributes to both counts.
 
-After a successful run, copy `google_scholar_crawler/results/gs_data.json` to `_data/citations.json`. Include a fresh snapshot when adding a paper that has just appeared on Scholar.
+GitHub Actions runs **Update OpenAlex citations** on Mondays at 08:17 UTC and on relevant changes to `main`. To refresh immediately, choose **Actions → Update OpenAlex citations → Run workflow** on `main`. The job runs on GitHub-hosted infrastructure and can use the public API without a key. An optional Actions repository secret named `OPENALEX_API_KEY` supplies a key if available. [Workflow](.github/workflows/citations.yaml)
+
+The job looks up the papers by their arXiv IDs and publishes `openalex.json` on the `google-scholar-stats` branch once the full selection validates. A lookup or validation failure preserves the previous publication. Jekyll includes a dated snapshot in the HTML. The browser reads the statistics branch directly and applies newer data for the current selection. To update the snapshot bundled with the next site build, copy the validated `openalex.json` from that branch to `_data/openalex.json` on `main`. [Bundled OpenAlex data](_data/openalex.json)
 
 ## Preview locally
 

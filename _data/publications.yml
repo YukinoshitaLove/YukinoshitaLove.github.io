@@ -1,4 +1,5 @@
 - key: scaleresfusion
+  arxiv_id: '2607.25275'
   short_title: ScaleResfusion
   title: "ScaleResfusion: Residual Rectified Flow based on Residual Vector Field"
   venue: arXiv
@@ -26,6 +27,7 @@
       url: https://mailnankaieducn-my.sharepoint.com/:v:/g/personal/shizhenning_mail_nankai_edu_cn/IQBoy3T-p6qTSLhhpoZn3KyFAaJA3kvdiBXgoGy2aa1AcQ8?e=GmWi7q
 
 - key: livemoments
+  arxiv_id: '2604.12286'
   short_title: LiveMoments
   title: "LiveMoments: Reselected Key Photo Restoration in Live Photos via Reference-guided Diffusion"
   venue: ICLR
@@ -52,6 +54,7 @@
       url: https://mailnankaieducn-my.sharepoint.com/:v:/g/personal/shizhenning_mail_nankai_edu_cn/IQD16YmkjPvDS5fMnwTwLSHcAVPUu3-EsXGt3FeTY30MpYM?e=5c9jsl
 
 - key: triflowsr
+  arxiv_id: '2508.10779'
   short_title: TriFlowSR
   title: "Ultra-High-Definition Reference-Based Landmark Image Super-Resolution with Generative Diffusion Prior"
   venue: arXiv
@@ -75,6 +78,7 @@
       url: https://github.com/nkicsl/TriFlowSR
 
 - key: resfusion
+  arxiv_id: '2311.14900'
   short_title: Resfusion
   title: "Resfusion: Denoising Diffusion Probabilistic Models for Image Restoration Based on Prior Residual Noise"
   venue: NeurIPS

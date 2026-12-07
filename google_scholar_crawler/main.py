@@ -2,10 +2,10 @@
 
 import argparse
 import json
-import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import urlopen
 
@@ -24,10 +24,8 @@ def count(text):
     return int(value)
 
 
-def load_page(scholar_id, start):
-    params = {"user": scholar_id, "hl": "en", "pagesize": 100}
-    if start:
-        params["cstart"] = start
+def load_page(scholar_id):
+    params = {"user": scholar_id, "hl": "en"}
     with urlopen("https://scholar.google.com/citations?" + urlencode(params), timeout=25) as response:
         html = response.read().decode(response.headers.get_content_charset() or "utf-8")
     return BeautifulSoup(html, "html.parser")
@@ -80,37 +78,40 @@ def read_publications(page, scholar_id, start):
 
 
 def fetch_stats(scholar_id):
-    page = load_page(scholar_id, 0)
+    page = load_page(scholar_id)
     stats = read_profile(page, scholar_id)
-    publications = {}
-    while True:
-        batch = read_publications(page, scholar_id, len(publications))
-        if batch.keys() & publications.keys():
-            raise ValueError("Google Scholar repeated a publication across result pages")
-        publications.update(batch)
-        more = page.select_one("#gsc_bpf_more")
-        if more is None:
-            raise ValueError("Missing Google Scholar publication pagination")
-        if more.has_attr("disabled"):
-            break
-        page = load_page(scholar_id, len(publications))
-    stats["publications"] = publications
+    more = page.select_one("#gsc_bpf_more")
+    if more is None:
+        raise ValueError("Missing Google Scholar publication pagination")
+    if not more.has_attr("disabled"):
+        raise ValueError("Additional publication pages require the configured Google Scholar author API (SERPAPI_KEY)")
+    stats["publications"] = read_publications(page, scholar_id, 0)
     stats["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     return stats
 
 
+def write_snapshot(stats, output_dir):
+    badge = {"schemaVersion": 1, "label": "citations", "message": str(stats["citedby"])}
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for name, data in [("gs_data.json", stats), ("gs_data_shieldsio.json", badge)]:
+        (output_dir / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{stats['name']}: {stats['citedby']} citations, {len(stats['publications'])} publications ({stats['updated']})")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scholar-id", default=os.getenv("GOOGLE_SCHOLAR_ID"))
+    parser.add_argument("--scholar-id", help="Defaults to the public profile ID in _data/citations.json")
     parser.add_argument("--output-dir", type=Path, default=Path("results"))
     args = parser.parse_args()
     scholar_id = args.scholar_id or json.loads(FALLBACK.read_text(encoding="utf-8"))["scholar_id"]
-    stats = fetch_stats(scholar_id)
-    badge = {"schemaVersion": 1, "label": "citations", "message": str(stats["citedby"])}
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    for name, data in [("gs_data.json", stats), ("gs_data_shieldsio.json", badge)]:
-        (args.output_dir / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{stats['name']}: {stats['citedby']} citations, {len(stats['publications'])} publications ({stats['updated']})")
+    try:
+        stats = fetch_stats(scholar_id)
+    except HTTPError as error:
+        with error:
+            parser.exit(1, f"Google Scholar public profile {scholar_id} returned HTTP {error.code} ({error.reason}).\n")
+    except ValueError as error:
+        parser.exit(1, f"Google Scholar public profile {scholar_id}: {error}.\n")
+    write_snapshot(stats, args.output_dir)
 
 
 if __name__ == "__main__":
