@@ -1,16 +1,12 @@
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="#about-me">Homepage</a></li>
-          {% for link in site.data.navigation.main %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="#about-me" aria-label="Zhenning Shi, home">
+      <img src="{{ '/images/android-chrome-192x192.png' | relative_url }}" alt="" width="33" height="33">
+      <span>Zhenning Shi</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      {% for item in site.data.navigation.main %}<a href="{{ item.url }}">{{ item.title }}</a>{% endfor %}
+    </nav>
+    <a class="contact-link" href="mailto:{{ site.author.email }}">Get in touch <span aria-hidden="true">↗</span></a>
   </div>
-</div>
+</header>

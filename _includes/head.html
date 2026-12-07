@@ -1,19 +1,23 @@
 <meta charset="utf-8">
-
-{% include seo.html %}
-
-<meta name="HandheldFriendly" content="True">
-<meta name="MobileOptimized" content="320">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-</script>
-
-<!-- For all browsers -->
-<link rel="stylesheet" href="assets/css/main.css">
-
-<meta http-equiv="cleartype" content="on">
-<head>
-  <base target="_blank">
-</head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title | escape }}</title>
+<meta name="description" content="{{ site.description | escape }}">
+<meta name="author" content="{{ site.author.name | escape }}">
+{% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">{% endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{{ site.title | escape }}">
+<meta property="og:description" content="{{ site.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/images/me.jpg' | absolute_url }}">
+<meta property="og:image:alt" content="Zhenning Shi">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f8f7f1">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/images/favicon-16x16.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+<link rel="manifest" href="{{ '/images/site.webmanifest' | relative_url }}">
+<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/research/instrumentserif.woff2' | relative_url }}" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/restoration-viewer.css' | relative_url }}">

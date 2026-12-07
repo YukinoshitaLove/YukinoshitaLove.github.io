@@ -1,0 +1,111 @@
+---
+layout: default
+permalink: /
+redirect_from:
+  - /about/
+  - /about.html
+---
+<section class="hero" id="about-me" aria-labelledby="intro-name">
+  <div class="shell hero-grid">
+    <div class="intro">
+      <p class="eyebrow researcher-role"><span class="aperture" aria-hidden="true"></span> Ph.D. researcher <i>/</i> Nankai University</p>
+      <h1 id="intro-name">Zhenning Shi<span aria-hidden="true">.</span></h1>
+      <p class="research-statement">I study how diffusion and flow models can recover detail in real-world photographs.</p>
+      <div class="affiliation">
+        <img src="{{ '/images/me.jpg' | relative_url }}" width="47" height="47" alt="Portrait of Zhenning Shi">
+        <div>College of Computer Science<br><span>Advised by <a href="https://scholar.google.com/citations?user=FWamm4sAAAAJ&amp;hl=en">Prof. Tao Li</a> · Tianjin, China</span></div>
+      </div>
+      <div class="intro-links">
+        <a class="button primary" href="#-publications">Publications <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="{{ site.author.googlescholar | escape }}">Scholar <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/{{ site.author.github }}">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="hero-figure">
+      {% include restoration-viewer.html %}
+    </div>
+  </div>
+</section>
+
+{% assign citations = site.data.citations %}
+<section class="publications shell section" id="-publications" aria-labelledby="pub-heading"
+  data-citations-url="https://raw.githubusercontent.com/{{ site.repository }}/google-scholar-stats/gs_data.json"
+  data-scholar-id="{{ citations.scholar_id }}" data-updated="{{ citations.updated }}">
+  <div class="section-head">
+    <h2 id="pub-heading">Selected publications</h2>
+    <a class="citation-status" href="{{ site.author.googlescholar | escape }}">
+      <span><strong data-citation-total>{{ citations.citedby }}</strong> Google Scholar citations <span aria-hidden="true">↗</span></span>
+      <small>Updated <time data-citation-date datetime="{{ citations.updated }}">{{ citations.updated | date: "%d %b %Y" }}</time></small>
+    </a>
+  </div>
+  <div class="paper-list">
+    {% for paper in site.data.publications %}
+    {% assign paper_link = paper.links | first %}
+    {% assign paper_citations = citations.publications[paper.scholar_id] %}
+    <article class="paper" id="{{ paper.key }}" aria-labelledby="title-{{ paper.key }}">
+      <a class="paper-image" href="{{ paper.figure | relative_url }}" aria-label="View full comparison figure for {{ paper.short_title | escape }}">
+        <img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | escape }}" width="520" height="320" loading="lazy">
+        <span class="expand-figure" aria-hidden="true">⤢</span>
+      </a>
+      <div class="paper-copy">
+        <div class="paper-meta"><span>{{ paper.venue }}</span><span>{{ paper.year }}</span></div>
+        <h3 id="title-{{ paper.key }}"><a href="{{ paper_link.url | relative_url }}">{{ paper.title | escape }}</a></h3>
+        <p class="authors">{{ paper.authors | escape | replace: 'Zhenning Shi', '<strong>Zhenning Shi</strong>' }}</p>
+        <p class="paper-summary">{{ paper.summary | escape }}</p>
+        <div class="paper-links">
+          {% for link in paper.links %}<a href="{{ link.url | relative_url | escape }}">{{ link.label | escape }}</a>{% endfor %}
+          {% if paper.scholar_id %}<a class="cited-by" href="https://scholar.google.com/citations?view_op=view_citation&amp;user={{ citations.scholar_id }}&amp;citation_for_view={{ paper.scholar_id }}"{% unless paper_citations %} hidden{% endunless %}>Cited by <span data-paper-id="{{ paper.scholar_id }}">{{ paper_citations.num_citations }}</span></a>{% endif %}
+        </div>
+        <details class="contributions"><summary>Contributions</summary><ul>{% for item in paper.contributions %}<li>{{ item }}</li>{% endfor %}</ul></details>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="news-section" id="-news" aria-labelledby="news-heading">
+  <div class="shell notes-grid">
+    <div>
+      <h2 id="news-heading">News</h2>
+      <ul class="news-list">
+        <li><time datetime="2026-01">Jan 2026</time><span><a href="#livemoments">LiveMoments</a> accepted at ICLR 2026.</span></li>
+        <li><time datetime="2024-09">Sep 2024</time><span><a href="#resfusion">Resfusion</a> accepted at NeurIPS 2024.</span></li>
+      </ul>
+    </div>
+    <div class="transfer" id="-tech-transfer">
+      <p class="eyebrow">Technology transfer</p>
+      <h3>Landmark imaging on the vivo X300 series</h3>
+      <p>Reference-guided diffusion for landmark image enhancement.</p>
+      <div class="inline-links">
+        <a href="https://www.dxomark.com/vivo-x300-pro-camera-test/">Camera test ↗</a>
+        <a href="https://h.xinhuaxmt.com/vh512/share/13102947?docid=13102947&amp;newstype=1001&amp;d=13526a3&amp;channel=weixin">Xinhua ↗</a>
+        <a href="https://www.youtube.com/watch?v=kay87MWCY9U">Video ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shell section experience" id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Experience</h2>
+  <div class="experience-grid">
+    <div id="-educations">
+      <h3 class="eyebrow">Education</h3>
+      <div class="appointment"><span class="date">2023 — present</span><h4>Nankai University</h4>
+        <p>Ph.D. in Computer Science and Technology · NKICS<br>Advisor: <a href="https://scholar.google.com/citations?user=FWamm4sAAAAJ&amp;hl=en">Tao Li</a></p></div>
+      <div class="appointment"><span class="date">2019 — 2023</span><h4>Hohai University</h4>
+        <p>Bachelor’s in Computer Science and Technology · AIM Group<br>Advisor: <a href="https://jszy.hhu.edu.cn/lf102/">Fan Liu</a></p></div>
+    </div>
+    <div id="-internships">
+      <h3 class="eyebrow">Industry</h3>
+      <div class="appointment"><span class="date">Jan — Aug 2025</span><h4><a href="https://www.vivo.com/">vivo</a></h4>
+        <p>Assistant Algorithm Engineer · Imaging Algorithm Center<br>Supervisor: <a href="https://scholar.google.com/citations?user=2cY2zwUAAAAJ&amp;hl=en">Qingnan Fan</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="shell contact-inner">
+    <h2 id="contact-heading">Contact</h2>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }} <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

@@ -6,10 +6,11 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Personal Website"
-description              : "Ph.D."
+title                    : "Zhenning Shi — Diffusion Models and Image Restoration"
+description              : "Zhenning Shi is a Ph.D. student at Nankai University researching diffusion models, rectified flow and image restoration."
 repository               : "YukinoshitaLove/YukinoshitaLove.github.io"
-google_scholar_stats_use_cdn : true
+url                      : "https://yukinoshitalove.github.io"
+baseurl                  : ""
 
 # google analytics
 google_analytics_id      :  G-BZ41L1S64X # get google_analytics_id from https://analytics.google.com/analytics/
@@ -21,7 +22,7 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 
 # Site Author
 author:
-  name             : "Shi, Zhenning"
+  name             : "Zhenning Shi"
   avatar           : "images/me.jpg"
   bio              : "Nankai University"
   location         : "Tianjin, China"

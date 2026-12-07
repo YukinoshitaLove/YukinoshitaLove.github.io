@@ -1,0 +1,98 @@
+- key: scaleresfusion
+  short_title: ScaleResfusion
+  title: "ScaleResfusion: Residual Rectified Flow based on Residual Vector Field"
+  venue: arXiv
+  year: 2026
+  authors: "Zhenning Shi*, Chen Xu*, Junhao Zhang, Kefei Zhang, Linjie Liu, Zhedong Zheng, Tao Li"
+  summary: "ScaleResfusion adapts pretrained rectified-flow models to real-world super-resolution. Sampling starts from a noisy version of the input and restores fine detail in four steps."
+  contributions:
+    - "Residual Rectified Flow incorporates the restoration residual into the transport path, allowing sampling to begin from a noisy low-quality image."
+    - "The residual vector field, ε − x<sub>0</sub> + γR = v<sub>RF</sub> + γR, differs from the pretrained target by a compact offset. LoRA learns this correction independently of the noise schedule."
+    - "Knowledge distillation reduces sampling to four steps on real-world super-resolution benchmarks. The method transfers across backbones from SD3 (2B parameters) to FLUX.2-klein (9B)."
+  image: /images/papers/thumbs/scaleresfusion.webp
+  image_alt: "Close-up of a restored butterfly against a green leaf"
+  figure: /pdfs/2607.25275v1.pdf#page=1
+  scholar_id: "IJiK74oAAAAJ:W7OEmFMy1HYC"
+  links:
+    - label: Paper
+      url: /pdfs/2607.25275v1.pdf
+    - label: arXiv
+      url: https://arxiv.org/abs/2607.25275
+    - label: Code
+      url: https://github.com/YukinoshitaLove/ScaleResfusion
+    - label: Project
+      url: https://yukinoshitalove.github.io/ScaleResfusion/
+    - label: Video (sign-in)
+      url: https://mailnankaieducn-my.sharepoint.com/:v:/g/personal/shizhenning_mail_nankai_edu_cn/IQBoy3T-p6qTSLhhpoZn3KyFAaJA3kvdiBXgoGy2aa1AcQ8?e=GmWi7q
+
+- key: livemoments
+  short_title: LiveMoments
+  title: "LiveMoments: Reselected Key Photo Restoration in Live Photos via Reference-guided Diffusion"
+  venue: ICLR
+  year: 2026
+  authors: "Clara Xue*, Zizheng Yan*, Zhenning Shi, Yuhang Yu, Jingyu Zhuang, Qi Zhang, Jinwei Chen, Qingnan Fan"
+  summary: "A Live Photo’s original key photo supplies detail for a newly selected video frame. Motion alignment lets the model transfer that detail even when the subject moves between frames."
+  contributions:
+    - "LiveMoments formulates reselected key photo restoration as a reference-guided task. Two diffusion branches align the original key photo and the selected frame in latent space and image space."
+    - "Evaluations on real and synthetic Live Photos show gains in perceptual quality and fidelity, including comparisons with the built-in processing on vivo X200 Pro and iPhone 15 Pro."
+  image: /images/papers/thumbs/livemoments.webp
+  image_alt: "The striped façade and spire of a skyscraper restored from a Live Photo"
+  figure: /images/papers/livemoments.jpg
+  scholar_id: "IJiK74oAAAAJ:Tyk-4Ss8FVUC"
+  links:
+    - label: Paper
+      url: https://arxiv.org/pdf/2604.12286
+    - label: arXiv
+      url: https://arxiv.org/abs/2604.12286
+    - label: Code
+      url: https://github.com/OpenVeraTeam/LiveMoments
+    - label: Project
+      url: https://clara7-c.github.io/livemoments/
+    - label: Video (sign-in)
+      url: https://mailnankaieducn-my.sharepoint.com/:v:/g/personal/shizhenning_mail_nankai_edu_cn/IQD16YmkjPvDS5fMnwTwLSHcAVPUu3-EsXGt3FeTY30MpYM?e=5c9jsl
+
+- key: triflowsr
+  short_title: TriFlowSR
+  title: "Ultra-High-Definition Reference-Based Landmark Image Super-Resolution with Generative Diffusion Prior"
+  venue: arXiv
+  year: 2025
+  authors: "Zhenning Shi, Zizheng Yan, Yuhang Yu, Clara Xue, Jingyu Zhuang, Qi Zhang, Jinwei Chen, Tao Li, Qingnan Fan"
+  summary: "TriFlowSR matches patches across two views of a landmark to recover architectural details in an ultra-high-definition image."
+  contributions:
+    - "A three-branch diffusion model uses Patch-Ref Attention to match low-resolution features to high-resolution reference patches under real-world degradations."
+    - "Explicit correspondence helps transfer texture and structural detail across views while reducing artifacts."
+    - "Landmark-4K contains 185 high-quality images across 49 landmark categories, with an average resolution of 3,295 × 3,295 pixels."
+  image: /images/papers/thumbs/triflowsr.webp
+  image_alt: "Stone carvings above an archway in the TriFlowSR landmark reconstruction"
+  figure: /images/papers/TriFlowSR.jpg
+  scholar_id: "IJiK74oAAAAJ:zYLM7Y9cAGgC"
+  links:
+    - label: Paper
+      url: /pdfs/2508.10779v1.pdf
+    - label: arXiv
+      url: https://arxiv.org/abs/2508.10779
+    - label: Code
+      url: https://github.com/nkicsl/TriFlowSR
+
+- key: resfusion
+  short_title: Resfusion
+  title: "Resfusion: Denoising Diffusion Probabilistic Models for Image Restoration Based on Prior Residual Noise"
+  venue: NeurIPS
+  year: 2024
+  authors: "Zhenning Shi, Haoshuai Zheng, Chen Xu, Changsheng Dong, Bin Pan, Xueshuo Xie, Along He, Tao Li, Huazhu Fu"
+  summary: "Resfusion starts the reverse diffusion process from a noisy version of the degraded photograph, retaining its low-frequency structure. Five sampling steps suffice for shadow removal, low-light enhancement and deraining."
+  contributions:
+    - "Injecting the restoration residual into the forward diffusion process lets the reverse process reuse information already present in the input."
+    - "The model predicts a weighted combination of residual and noise called resnoise. Its derived weights preserve the form of DDPM inference."
+    - "Five sampling steps yield competitive results on ISTD, LOL and Raindrop without task-specific physics priors."
+  image: /images/papers/thumbs/resfusion.webp
+  image_alt: "An illuminated city crossing with bright shop signs in the low-light restoration example"
+  figure: /images/papers/Resfusion.jpg
+  scholar_id: "IJiK74oAAAAJ:9yKSN-GCB0IC"
+  links:
+    - label: Paper
+      url: /pdfs/2311.14900v4.pdf
+    - label: arXiv
+      url: https://arxiv.org/abs/2311.14900
+    - label: Code
+      url: https://github.com/nkicsl/Resfusion

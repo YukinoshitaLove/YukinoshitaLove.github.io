@@ -1,0 +1,14 @@
+<figure class="restoration-viewer" data-restoration-viewer>
+  <div class="restoration-frame">
+    <img class="restoration-photo" src="{{ '/images/viewer/scaleresfusion-restored.webp' | relative_url }}" width="512" height="512" fetchpriority="high" alt="ScaleResfusion restoration of a white tower among trees on a wooded hillside.">
+    <img class="restoration-photo restoration-input" src="{{ '/images/viewer/scaleresfusion-input.webp' | relative_url }}" width="512" height="512" alt="" hidden>
+    <span class="restoration-label restoration-label-input" aria-hidden="true" hidden>Input</span>
+    <span class="restoration-label restoration-label-output" aria-hidden="true">ScaleResfusion</span>
+    <span class="restoration-divider" aria-hidden="true" hidden><span class="restoration-grip"></span></span>
+    <input class="restoration-range" type="range" min="0" max="100" value="44" aria-label="Compare the original input on the left with the ScaleResfusion result on the right" aria-valuetext="44% input visible" hidden>
+  </div>
+  <figcaption class="restoration-caption">
+    <span>FLUX.2-klein-4B &middot; 4 sampling steps</span>
+    <a href="{{ '/pdfs/2607.25275v1.pdf' | relative_url }}#page=1">Figure 1 <span aria-hidden="true">&#8599;</span></a>
+  </figcaption>
+</figure>
