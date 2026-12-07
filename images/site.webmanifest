@@ -6,7 +6,7 @@
     {"src":"android-chrome-512x512.png","sizes":"512x512","type":"image/png"}
   ],
   "start_url": "../",
-  "theme_color": "#f8f7f1",
-  "background_color": "#f8f7f1",
+  "theme_color": "#1b427d",
+  "background_color": "#ffffff",
   "display": "standalone"
 }

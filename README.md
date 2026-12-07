@@ -29,4 +29,6 @@ bundle exec jekyll serve
 
 The original AcadHomepage template by Yi Ren uses the MIT license and credits Minimal Mistakes and Academic Pages, both MIT-licensed. [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io) · [License](LICENSE) · [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) · [Academic Pages](https://github.com/academicpages/academicpages.github.io)
 
-The template includes Font Awesome fonts and code under the SIL Open Font License and MIT license, respectively. The bundled DM Sans and Instrument Serif fonts include their SIL Open Font License notices. [Font licenses](assets/fonts/research)
+The homepage uses Barlow SemiBold and Bold for headings and DM Sans for body text. Both families are hosted locally and distributed under the SIL Open Font License 1.1. [Barlow license](assets/fonts/research/barlow-OFL.txt) · [DM Sans license](assets/fonts/research/dmsans-OFL.txt)
+
+The template includes Font Awesome fonts and code under the SIL Open Font License and MIT license, respectively.

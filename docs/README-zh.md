@@ -29,4 +29,6 @@ bundle exec jekyll serve
 
 原始 AcadHomepage 模板由 Yi Ren 开发，采用 MIT 许可证，并借鉴了同样采用 MIT 许可证的 Minimal Mistakes 和 Academic Pages。[AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io) · [许可证](../LICENSE) · [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) · [Academic Pages](https://github.com/academicpages/academicpages.github.io)
 
-模板附带的 Font Awesome 字体和代码分别采用 SIL Open Font License 和 MIT 许可证。本项目使用的 DM Sans、Instrument Serif 字体附有各自的 SIL Open Font License 声明。[字体许可](../assets/fonts/research)
+主页标题使用 Barlow 的 SemiBold 和 Bold 字重，正文使用 DM Sans。两款字体均由本站提供，采用 SIL Open Font License 1.1。[Barlow 许可](../assets/fonts/research/barlow-OFL.txt) · [DM Sans 许可](../assets/fonts/research/dmsans-OFL.txt)
+
+模板附带的 Font Awesome 字体和代码分别采用 SIL Open Font License 和 MIT 许可证。
